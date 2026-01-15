@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    .info {
+      font-size: 14px;
+      color: #555;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="info" id="inviteInfo"></p>
+
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+
+    <button onclick="register()">Register</button>
+    <p class="info" id="result"></p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const invite = params.get("invite");
+
+    document.getElementById("inviteInfo").innerText =
+      invite ? "Invite code: " + invite : "No invite link detected";
+
+    function register() {
+      const u = document.getElementById("username").value;
+      const p = document.getElementById("password").value;
+
+      if (!u || !p) {
+        document.getElementById("result").innerText = "Fill all fields";
+        return;
+      }
+
+      localStorage.setItem("user_" + u, JSON.stringify({
+        username: u,
+        invite: invite
+      }));
+
+      document.getElementById("result").innerText =
+        "Account created successfully!";
+    }
+  </script>
+</body>
+</html>
